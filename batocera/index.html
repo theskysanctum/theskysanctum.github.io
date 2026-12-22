@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batocera Add-ons | The Sky Sanctum</title>
+<meta name="description" content="Add-ons I made for Batocera: SkyDisc, a disc loader and builder with a one-line installer.">
+<link rel="canonical" href="https://theskysanctum.com/batocera/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Pixelify;font-weight:700;font-display:swap;src:url(/fonts/pixelify-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+:root{--sky:#7CC6EE;--bg:#F3F9FC;--ink:#0E2236;--mute:#44596C;--cloud:#fff;--line:rgba(14,34,54,.22);--link:#0A5CA8;--sun:#FFC53D;--star:transparent}
+@media (prefers-color-scheme:dark){:root{--sky:#101C3A;--bg:#0A1226;--ink:#E7F1FB;--mute:#9FB3C8;--cloud:#2B3C66;--line:rgba(231,241,251,.22);--link:#8CC8FF;--star:#E7F1FB}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.6 Atkinson,system-ui,sans-serif;background:var(--bg)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,58rem);margin-inline:auto}
+.sky{position:relative;overflow:hidden;min-height:min(46vh,23rem);display:flex;align-items:flex-end;background:linear-gradient(var(--sky),var(--bg) 96%)}
+.sky::before{content:"";position:absolute;left:0;top:0;width:4px;height:4px;box-shadow:6vw 5vh var(--star),22vw 12vh var(--star),38vw 4vh var(--star),55vw 9vh var(--star),71vw 3vh var(--star),88vw 11vh var(--star),14vw 24vh var(--star),47vw 21vh var(--star),79vw 26vh var(--star),94vw 19vh var(--star),30vw 33vh var(--star),63vw 31vh var(--star)}
+.cloud{position:absolute;left:0;fill:var(--cloud);opacity:.95;transform:translateX(-30vw) scale(var(--s));transform-origin:left top;animation:drift var(--t) linear var(--d) infinite}
+@keyframes drift{to{transform:translateX(130vw) scale(var(--s))}}
+.sky .wrap{position:relative;padding:0 0 2.6rem}
+h1{margin:0;font:700 clamp(2.8rem,9vw,6rem)/.95 Pixelify,Atkinson,sans-serif;letter-spacing:0;text-wrap:balance;max-width:12ch}
+.sky p{margin:1.2rem 0 0;font-size:1.25rem;color:var(--ink);max-width:30rem}
+main{padding:2.5rem 0 4rem}
+h2{margin:0 0 .4rem;font:700 1.5rem/1.2 Pixelify,Atkinson,sans-serif}
+h3{margin:1.7rem 0 .2rem;font:700 1.2rem/1.3 Pixelify,Atkinson,sans-serif}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:2px solid var(--line)}
+.list li:last-child{border-bottom:2px solid var(--line)}
+.row{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1rem 1.4rem;align-items:center;padding:1.3rem .6rem;color:inherit;text-decoration:none}
+.row img,.row .tile{width:3.5rem;height:3.5rem;border-radius:.6rem;background:#fff}
+.row b{display:block;font:700 1.5rem/1.2 Pixelify,Atkinson,sans-serif}
+.row span{display:block;color:var(--mute);max-width:36rem}
+.row em{font-style:normal;font-weight:700;color:var(--link);white-space:nowrap}
+.row:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em;text-decoration-color:var(--sun)}
+@media (max-width:34rem){.row{grid-template-columns:3.5rem 1fr}.row em{grid-column:2}}
+footer{padding:0 0 2.5rem;color:var(--mute);font-size:.95rem}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:.4rem 1.6rem;flex-wrap:wrap;padding:.7rem 0}
+.mark{font:700 1.25rem/1 Pixelify,Atkinson,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:.2rem 1.3rem;flex-wrap:wrap}
+.bar nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent}
+.bar nav a:hover,.bar nav a:focus-visible{border-color:var(--sun)}
+section[id]{scroll-margin-top:5rem}
+.block{padding:2.2rem 0 0}
+.block p{margin:.6rem 0 0;max-width:38rem}
+.plain{margin:.7rem 0 0;padding-left:1.2rem;max-width:38rem}
+.plain li{margin:.3rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+p code,li code{background:color-mix(in srgb,var(--ink) 10%,transparent);padding:.1em .35em;border-radius:.3rem}
+pre{margin:.7rem 0 0;padding:1rem 1.1rem;background:var(--cloud);border:2px solid var(--line);border-radius:.6rem;overflow-x:auto;font:400 .95rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+pre code{background:none;padding:0}
+.links{list-style:none;margin:.8rem 0 0;padding:0;display:flex;gap:.6rem 1.4rem;flex-wrap:wrap}
+.links a{font-weight:700}
+.note{color:var(--mute);font-size:1rem;margin-top:.9rem}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none;transform:translateX(var(--x,8vw)) scale(var(--s))}.c2{--x:60vw}.c3{--x:35vw}.c4{--x:80vw}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="mark" href="/">The Sky Sanctum</a>
+<nav aria-label="Main">
+<a href="#addons">Add-ons</a>
+<a href="#skydisc">SkyDisc</a>
+<a href="/#projects">All projects</a>
+</nav>
+</div></div>
+<header class="sky" id="top">
+<svg class="cloud c1" style="top:14%;--s:1.5;--t:140s;--d:-30s" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M48 0h32v8h-32zM32 8h64v8h-64zM112 8h24v8h-24zM16 16h96v8h-96zM120 16h32v8h-32zM8 24h152v8h-152zM0 32h160v8h-160zM0 40h160v8h-160z"/></svg>
+<svg class="cloud c2" style="top:30%;--s:1;--t:110s;--d:-80s" width="96" height="32" viewBox="0 0 96 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M32 0h32v8h-32zM16 8h64v8h-64zM0 16h96v8h-96zM0 24h96v8h-96z"/></svg>
+<svg class="cloud c3" style="top:52%;--s:2.2;--t:180s;--d:-120s" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M48 0h32v8h-32zM32 8h64v8h-64zM112 8h24v8h-24zM16 16h96v8h-96zM120 16h32v8h-32zM8 24h152v8h-152zM0 32h160v8h-160zM0 40h160v8h-160z"/></svg>
+<svg class="cloud c4" style="top:8%;--s:1.2;--t:95s;--d:-10s" width="96" height="32" viewBox="0 0 96 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M32 0h32v8h-32zM16 8h64v8h-64zM0 16h96v8h-96zM0 24h96v8h-96z"/></svg>
+<div class="wrap">
+<h1>Batocera Add-ons</h1>
+<p>Small add-ons I made for Batocera, the retro-gaming system.</p>
+</div>
+</header>
+<main><div class="wrap">
+<section id="addons">
+<h2>Add-ons</h2>
+<ul class="list">
+<li><a class="row" href="#skydisc"><img src="skydisc-icon.svg" alt="" width="56" height="56"><div><b>SkyDisc</b><span>Play disc folders from a drive or USB stick in EmulationStation. One installer adds a drive scanner, a SkyDisc system and a disc builder for ISOs and CHD files.</span></div><em>Details</em></a></li>
+</ul>
+<p class="note">More add-ons will show up here as I make them.</p>
+</section>
+<section id="skydisc" class="block">
+<h2>SkyDisc</h2>
+<p>SkyDisc is a <code>/userdata</code> overlay for Batocera on x86_64 PC. One installer adds three things:</p>
+<ul class="plain">
+<li>a drive scanner service and a <b>SkyDisc</b> system in EmulationStation;</li>
+<li>a launch wrapper that starts a game from its disc folder with <code>batocera-launch</code>;</li>
+<li><code>skydisc-builder</code>, a command-line tool that makes loader discs, ISOs and CHD files.</li>
+</ul>
+<h3>Install</h3>
+<p>Run this on Batocera (SSH, or F1 → Applications → xterm):</p>
+<pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh</code></pre>
+<h3>Remove</h3>
+<pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh -s -- uninstall</code></pre>
+<p>No image rebuild is needed, and nothing outside <code>/userdata</code> changes.</p>
+<ul class="links">
+<li><a href="https://github.com/theskysanctum/batocera-skydisc">GitHub repository</a></li>
+<li><a href="https://github.com/theskysanctum/batocera-skydisc#readme">README and commands</a></li>
+</ul>
+<p class="note">Checked on a Linux PC with a test folder. Not yet run on a real Batocera device.</p>
+</section>
+</div></main>
+<footer><div class="wrap">The Sky Sanctum</div></footer>
+</body>
+</html>
