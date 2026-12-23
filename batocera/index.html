@@ -52,6 +52,9 @@ h3{margin:1.7rem 0 .2rem;font:700 1.2rem/1.3 Pixelify,Atkinson,sans-serif}
 .gallery figcaption{color:var(--mute);font-size:.95rem;line-height:1.4}
 .gallery figcaption b{display:block;color:var(--ink);font-weight:700}
 .commands p.more{font-weight:400;font-size:1rem}
+.under{margin:0 .6rem 1.4rem;padding:0 1.2rem;border:2px solid var(--line);border-radius:.7rem;background:color-mix(in srgb,var(--cloud) 50%,transparent)}
+.under .row{padding:1.1rem 0}
+.under .commands{padding:0 0 1.1rem}
 @media (max-width:34rem){.gallery{grid-template-columns:1fr}}
 footer{padding:0 0 2.5rem;color:var(--mute);font-size:.95rem}
 .bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
@@ -96,13 +99,19 @@ html{scroll-behavior:smooth}
 <h2>Add-ons</h2>
 <ul class="list">
 <li>
-<a class="row" href="skydisc/"><img src="skydisc-icon.svg" alt="" width="56" height="56"><div><b>SkyDisc</b><span>Play burned CD/DVD discs and disc folders from a drive or USB stick in EmulationStation. Sunset installs a drive scanner, a SkyDisc system and a disc builder for loader discs, ISOs, CHD files and Xbox XISO images.</span></div><em>Details</em></a>
+<div class="row"><img src="sunset-icon.svg" alt="" width="56" height="56"><div><b>Sunset</b><span>Add-ons app for Batocera. Sunset installs and removes SkyDisc, installs Night Sky and can add GitHub repositories as extra add-ons.</span></div></div>
 <div class="commands">
-<p>Install Sunset on Batocera (SSH, or F1 → Applications → xterm), then start <b>Sunset</b> from Ports and choose <b>SkyDisc</b> → <b>Install</b>:</p>
+<p>Install Sunset on Batocera (SSH, or F1 → Applications → xterm):</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-sunset/install.sh | sh</code></pre>
 <p>Remove Sunset:</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-sunset/install.sh | sh -s -- uninstall</code></pre>
-<p class="hint">Sunset is the add-ons app. Use it from Ports to install or update SkyDisc, Night Sky and GitHub repo add-ons, and to remove SkyDisc. Removing Sunset does not remove installed add-ons.</p>
+<p class="hint">Start <b>Sunset</b> from Ports. Use it to install or update SkyDisc, Night Sky and GitHub repo add-ons, and to remove SkyDisc. Removing Sunset does not remove installed add-ons.</p>
+</div>
+<div class="under">
+<a class="row" href="skydisc/"><img src="skydisc-icon.svg" alt="" width="56" height="56"><div><b>SkyDisc</b><span>Play burned CD/DVD discs and disc folders from a drive or USB stick in EmulationStation. Sunset adds a drive scanner, a SkyDisc system and a disc builder for loader discs, ISOs, CHD files and Xbox XISO images.</span></div><em>Details</em></a>
+<div class="commands">
+<p class="hint">Open <b>Ports</b> → <b>Sunset</b>, pick <b>SkyDisc</b> and choose <b>Install</b>, <b>Update</b> or <b>Remove</b>. Restart EmulationStation if the SkyDisc system does not show.</p>
+</div>
 </div>
 </li>
 <li>
