@@ -119,6 +119,13 @@ $B loader-iso /userdata/skydisc-src
 # Burn an ISO to the drive in /dev/sr0 (erases the disc, so add --yes)
 $B burn /userdata/skydisc-src.iso --device /dev/sr0 --yes</code></pre>
 <p>Loader jobs write <code>&lt;source folder name&gt;-disc/</code> or <code>&lt;source folder name&gt;.iso</code> next to the source folder. Add <code>-o DIR</code> to pick another output folder, <code>--force</code> to replace an old result, and <code>--label NAME</code> to set the ISO label. The static <code>xorriso</code> burner is included, so <code>burn</code> needs no other tool.</p>
+<p>A folder with <code>root</code> and <code>emu</code> but no <code>rom</code> file is a <b>SkySet</b>: a set of games for one platform that EmulationStation shows as a folder. Put the ROM files directly in that folder:</p>
+<pre><code>psx-favourites/
+  root
+  emu         (one line: psx)
+  Crash Bandicoot (USA).chd
+  Spyro the Dragon (USA).chd</code></pre>
+<p>Open the SkySet folder in EmulationStation and pick a game. Each ROM file is one game. Two files with the same name count as one (a <code>.cue</code> beats its <code>.bin</code> tracks). A SkySet with no ROM files is skipped and logged.</p>
 <p>A burned loader disc works like a USB stick: insert it and the scanner mounts it and lists its games under <b>SkyDisc</b>.</p>
 <p>Other jobs of the same tool:</p>
 <ul class="plain">
