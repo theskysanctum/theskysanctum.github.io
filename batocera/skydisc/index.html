@@ -82,6 +82,15 @@ html{scroll-behavior:smooth}
 <li>a launch wrapper that starts a game from its disc folder or SkySet folder with <code>batocera-launch</code>;</li>
 <li><code>skydisc-builder</code>, a command-line tool that makes loader discs, ISOs, CHD files and Xbox XISO images. It includes a static <code>xorriso</code> burner.</li>
 </ul>
+<h3>Requirements</h3>
+<ul class="plain">
+<li>Batocera x86_64 PC with <code>/usr/bin/batocera-launch</code> (current Batocera releases).</li>
+<li>Python 3 (Batocera has it at <code>/usr/bin/python3</code>).</li>
+<li><code>chdman</code> for the CHD jobs (Batocera ships it with MAME). The installer warns if it is missing.</li>
+<li>An optical drive for burned CD/DVD discs, or for the <code>burn</code> job. The static <code>xorriso</code> burner is included, so no other burning tool is needed.</li>
+<li>Internet during install for <code>extract-xiso</code>, the Xbox ISO tool. Without it, the rest still installs; run the installer again later.</li>
+<li>Root SSH access (<code>ssh root@batocera</code>).</li>
+</ul>
 <h3>Install</h3>
 <p>Run this on Batocera (SSH, or F1 → Applications → xterm):</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh</code></pre>
@@ -117,6 +126,15 @@ $B burn /userdata/skydisc-src.iso --device /dev/sr0 --yes</code></pre>
 <li><code>$B xiso FOLDER</code>: an Xbox folder to <code>FOLDER.iso</code> (XISO) for xemu.</li>
 <li><code>$B xiso game-redump.iso</code>: rewrite a full Xbox disc image to XISO in place. The old image stays as <code>game-redump.iso.old</code>.</li>
 <li><code>$B xiso-extract game.iso</code>: an Xbox ISO back to a folder.</li>
+</ul>
+<h3>How it works</h3>
+<ul class="plain">
+<li>The <code>skydisc_loader</code> service runs <code>skydisc-scan --daemon</code>. It checks mounted drives under <code>/media</code> every 5 seconds.</li>
+<li>Optical drives: Batocera does not mount them by itself. SkyDisc mounts a CD/DVD with an ISO 9660 or UDF filesystem read-only under <code>/media/skydisc-sr0</code>, then scans it like a USB stick. It unmounts on eject and on service stop.</li>
+<li>The scanner looks up to 4 folders deep for <code>root</code>. A folder with <code>root</code>, <code>emu</code> and <code>rom</code> is one game. A folder with <code>root</code> and <code>emu</code> but no <code>rom</code> marker is a SkySet.</li>
+<li>Games appear under <b>SkyDisc</b> in EmulationStation. Starting a game uses <code>batocera-launch</code> with the game's platform and ROM path. Emulators and per-system settings work as usual in Batocera.</li>
+<li>If you add a folder to a drive that is already plugged in, run <code>/userdata/system/skydisc/bin/skydisc-scan --once</code> or restart the service with <code>batocera-services restart skydisc_loader</code>. The log is <code>/var/log/skydisc-loader.log</code>.</li>
+<li>On service stop or uninstall, the entries in <code>/userdata/roms/skydisc/</code> are removed. Nothing outside <code>/userdata</code> changes.</li>
 </ul>
 <h3>Remove</h3>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh -s -- uninstall</code></pre>
