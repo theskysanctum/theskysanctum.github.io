@@ -78,7 +78,7 @@ html{scroll-behavior:smooth}
 <h2>About SkyDisc</h2>
 <p>SkyDisc is a <code>/userdata</code> overlay for Batocera on x86_64 PC. One installer adds three things:</p>
 <ul class="plain">
-<li>a drive scanner service that mounts burned CD/DVD discs by itself, and a <b>SkyDisc</b> system in EmulationStation;</li>
+<li>a drive scanner service that mounts burned CD/DVD discs by itself, and a <b>SkyDisc</b> system with its own platform logo in EmulationStation;</li>
 <li>a launch wrapper that starts a game from its disc folder or SkySet folder with <code>batocera-launch</code>;</li>
 <li><code>skydisc-builder</code>, a command-line tool that makes loader discs, ISOs, CHD files and Xbox XISO images. It includes a static <code>xorriso</code> burner.</li>
 </ul>
@@ -133,6 +133,7 @@ $B burn /userdata/skydisc-src.iso --device /dev/sr0 --yes</code></pre>
 <li>Optical drives: Batocera does not mount them by itself. SkyDisc mounts a CD/DVD with an ISO 9660 or UDF filesystem read-only under <code>/media/skydisc-sr0</code>, then scans it like a USB stick. It unmounts on eject and on service stop.</li>
 <li>The scanner looks up to 4 folders deep for <code>root</code>. A folder with <code>root</code>, <code>emu</code> and <code>rom</code> is one game. A folder with <code>root</code> and <code>emu</code> but no <code>rom</code> marker is a SkySet.</li>
 <li>Games appear under <b>SkyDisc</b> in EmulationStation. Starting a game uses <code>batocera-launch</code> with the game's platform and ROM path. Emulators and per-system settings work as usual in Batocera.</li>
+<li>The SkyDisc logo is installed in a small Carbon theme wrapper under <code>/userdata/system/configs/emulationstation/themes/es-theme-carbon/</code>, with symlinks to Batocera's built-in Carbon files. Restart EmulationStation or reboot after install so the theme and logo load.</li>
 <li>If you add a folder to a drive that is already plugged in, run <code>/userdata/system/skydisc/bin/skydisc-scan --once</code> or restart the service with <code>batocera-services restart skydisc_loader</code>. The log is <code>/var/log/skydisc-loader.log</code>.</li>
 <li>On service stop or uninstall, the entries in <code>/userdata/roms/skydisc/</code> are removed. Nothing outside <code>/userdata</code> changes.</li>
 </ul>
