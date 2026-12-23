@@ -76,7 +76,7 @@ html{scroll-behavior:smooth}
 <main><div class="wrap">
 <section id="skydisc" class="block">
 <h2>About SkyDisc</h2>
-<p>SkyDisc is a <code>/userdata</code> overlay for Batocera on x86_64 PC. One installer adds three things:</p>
+<p>SkyDisc is a <code>/userdata</code> overlay for Batocera on x86_64 PC. It adds three things:</p>
 <ul class="plain">
 <li>a drive scanner service that mounts burned CD/DVD discs by itself, and a <b>SkyDisc</b> system with its own platform logo in EmulationStation;</li>
 <li>a launch wrapper that starts a game from its disc folder or SkySet folder with <code>batocera-launch</code>. It copies missing BIOS files from a disc-root <code>bios/</code> folder into <code>/userdata/bios</code> and removes only those copies after the game exits;</li>
@@ -86,14 +86,16 @@ html{scroll-behavior:smooth}
 <ul class="plain">
 <li>Batocera x86_64 PC with <code>/usr/bin/batocera-launch</code> (current Batocera releases).</li>
 <li>Python 3 (Batocera has it at <code>/usr/bin/python3</code>).</li>
-<li><code>chdman</code> for the CHD jobs (Batocera ships it with MAME). The installer warns if it is missing.</li>
+<li><code>chdman</code> for the CHD jobs (Batocera ships it with MAME). Sunset logs a warning if it is missing.</li>
 <li>An optical drive for burned CD/DVD discs, or for the <code>burn</code> job. The static <code>xorriso</code> burner is included, so no other burning tool is needed.</li>
-<li>Internet during install for <code>extract-xiso</code>, the Xbox ISO tool. Without it, the rest still installs; run the installer again later.</li>
-<li>Root SSH access (<code>ssh root@batocera</code>).</li>
+<li>Internet during install for <code>extract-xiso</code>, the Xbox ISO tool. Without it, the rest still installs; choose <b>Update</b> for SkyDisc in Sunset later.</li>
+<li>Sunset, the add-ons app for Batocera. Install it with the one-line command below.</li>
+<li>Root SSH access to install Sunset (<code>ssh root@batocera</code>).</li>
 </ul>
 <h3>Install</h3>
-<p>Run this on Batocera (SSH, or F1 → Applications → xterm):</p>
-<pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh</code></pre>
+<p>SkyDisc is installed with <b>Sunset</b>, the add-ons app. Run this on Batocera (SSH, or F1 → Applications → xterm):</p>
+<pre><code>curl -fsSL https://theskysanctum.com/batocera-sunset/install.sh | sh</code></pre>
+<p>Restart EmulationStation if the port does not show, open <b>Ports</b>, start <b>Sunset</b>, pick <b>SkyDisc</b> and choose <b>Install</b>. Restart EmulationStation or reboot when it asks, so the SkyDisc system and logo load. To update SkyDisc later, choose <b>Update</b> for SkyDisc in Sunset.</p>
 <h3 id="create">Make a disc</h3>
 <p>Put the games for a disc in one folder per platform key. A key is the Batocera system name, such as <code>psx</code>, <code>megadrive</code> or <code>snes</code>. <a href="https://github.com/theskysanctum/batocera-skydisc/blob/main/overlay/system/skydisc/platforms.json">platforms.json</a> lists all 275 Batocera systems, plus <code>amigaocsecs</code> mapped to <code>amiga500</code>.</p>
 <pre><code>/userdata/skydisc-src/
@@ -134,13 +136,17 @@ $B burn /userdata/skydisc-src.iso --device /dev/sr0 --yes</code></pre>
 <li>Optical drives: Batocera does not mount them by itself. SkyDisc mounts a CD/DVD with an ISO 9660 or UDF filesystem read-only under <code>/media/skydisc-sr0</code>, then scans it like a USB stick. It unmounts on eject and on service stop.</li>
 <li>The scanner looks up to 4 folders deep for <code>root</code>. A folder with <code>root</code>, <code>emu</code> and <code>rom</code> is one game. A folder with <code>root</code> and <code>emu</code> but no <code>rom</code> marker is a SkySet.</li>
 <li>Games appear under <b>SkyDisc</b> in EmulationStation. Starting a game uses <code>batocera-launch</code> with the game's platform and ROM path. Emulators and per-system settings work as usual in Batocera.</li>
-<li>The SkyDisc logo is set by a <code>theme.xml</code> in <code>/userdata/roms/skydisc/</code>. EmulationStation checks that file before theme sets. The installer builds it from Batocera's built-in Carbon theme, with paths pointing at the built-in files, and sets the system logo to <code>/userdata/system/skydisc/theme/skydisc.svg</code>. Earlier versions used a theme wrapper under <code>/userdata/system/configs/emulationstation/themes/</code>, but EmulationStation scans <code>/etc/emulationstation/themes/</code> last, so the built-in Carbon theme replaced it. Restart EmulationStation or reboot after install so the theme and logo load.</li>
+<li>The SkyDisc logo is set by a <code>theme.xml</code> in <code>/userdata/roms/skydisc/</code>. EmulationStation checks that file before theme sets. Sunset builds it from Batocera's built-in Carbon theme, with paths pointing at the built-in files, and sets the system logo to <code>/userdata/system/skydisc/theme/skydisc.svg</code>. Earlier versions used a theme wrapper under <code>/userdata/system/configs/emulationstation/themes/</code>, but EmulationStation scans <code>/etc/emulationstation/themes/</code> last, so the built-in Carbon theme replaced it. Restart EmulationStation or reboot after install so the theme and logo load.</li>
 <li><b>BIOS files:</b> a disc or drive root can hold a <code>bios/</code> folder. At launch SkyDisc reads the expected paths for the game's system from <code>/usr/bin/batocera-systems</code>, copies only missing files into <code>/userdata/bios</code>, and never replaces an existing file. After the game exits it removes only the files it copied. A leftover list from a crash is cleaned at the next launch.</li>
 <li>If you add a folder to a drive that is already plugged in, run <code>/userdata/system/skydisc/bin/skydisc-scan --once</code> or restart the service with <code>batocera-services restart skydisc_loader</code>. The log is <code>/var/log/skydisc-loader.log</code>.</li>
-<li>On service stop or uninstall, the entries in <code>/userdata/roms/skydisc/</code> are removed. Nothing outside <code>/userdata</code> changes.</li>
+<li>On service stop, the entries in <code>/userdata/roms/skydisc/</code> are removed. Nothing outside <code>/userdata</code> changes.</li>
 </ul>
-<h3>Remove</h3>
-<pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh -s -- uninstall</code></pre>
+<h3>Remove SkyDisc</h3>
+<p>Open <b>Ports</b> → <b>Sunset</b>, pick <b>SkyDisc</b> and choose <b>Remove</b>. Then confirm with <b>Remove</b>. Sunset stops and disables the SkyDisc service, removes the SkyDisc files and its system theme, and keeps your own disc folders and builder output. You can also remove SkyDisc from SSH:</p>
+<pre><code>python3 /userdata/roms/ports/.data/sunset/sunset_ui.py --remove-addon skydisc</code></pre>
+<h3>Remove Sunset</h3>
+<pre><code>curl -fsSL https://theskysanctum.com/batocera-sunset/install.sh | sh -s -- uninstall</code></pre>
+<p>This removes Sunset itself. Installed add-ons, including SkyDisc, stay.</p>
 <p>No image rebuild is needed, and nothing outside <code>/userdata</code> changes.</p>
 <ul class="links">
 <li><a href="https://github.com/theskysanctum/batocera-skydisc">GitHub repository</a></li>
