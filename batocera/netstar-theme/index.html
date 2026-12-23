@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetStar Theme | Batocera Add-ons | The Sky Sanctum</title>
+<meta name="description" content="NetStar Theme for Batocera 44 EmulationStation: a game wheel on a pixel gradient, a clean game list, themed menus and pixel platform logos. Free download.">
+<link rel="canonical" href="https://theskysanctum.com/batocera/netstar-theme/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Pixelify;font-weight:700;font-display:swap;src:url(/fonts/pixelify-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+:root{--sky:#7CC6EE;--bg:#F3F9FC;--ink:#0E2236;--mute:#44596C;--cloud:#fff;--line:rgba(14,34,54,.22);--link:#0A5CA8;--sun:#FFC53D;--star:transparent}
+@media (prefers-color-scheme:dark){:root{--sky:#101C3A;--bg:#0A1226;--ink:#E7F1FB;--mute:#9FB3C8;--cloud:#2B3C66;--line:rgba(231,241,251,.22);--link:#8CC8FF;--star:#E7F1FB}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.6 Atkinson,system-ui,sans-serif;background:var(--bg)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,58rem);margin-inline:auto}
+.sky{position:relative;overflow:hidden;min-height:min(46vh,23rem);display:flex;align-items:flex-end;background:linear-gradient(var(--sky),var(--bg) 96%)}
+.sky::before{content:"";position:absolute;left:0;top:0;width:4px;height:4px;box-shadow:6vw 5vh var(--star),22vw 12vh var(--star),38vw 4vh var(--star),55vw 9vh var(--star),71vw 3vh var(--star),88vw 11vh var(--star),14vw 24vh var(--star),47vw 21vh var(--star),79vw 26vh var(--star),94vw 19vh var(--star),30vw 33vh var(--star),63vw 31vh var(--star)}
+.cloud{position:absolute;left:0;fill:var(--cloud);opacity:.95;transform:translateX(-30vw) scale(var(--s));transform-origin:left top;animation:drift var(--t) linear var(--d) infinite}
+@keyframes drift{to{transform:translateX(130vw) scale(var(--s))}}
+.sky .wrap{position:relative;padding:0 0 2.6rem}
+h1{margin:0;font:700 clamp(2.8rem,9vw,6rem)/.95 Pixelify,Atkinson,sans-serif;letter-spacing:0;text-wrap:balance;max-width:12ch}
+.sky p{margin:1.2rem 0 0;font-size:1.25rem;color:var(--ink);max-width:30rem}
+main{padding:2.5rem 0 4rem}
+h2{margin:0 0 .4rem;font:700 1.5rem/1.2 Pixelify,Atkinson,sans-serif}
+h3{margin:1.7rem 0 .2rem;font:700 1.2rem/1.3 Pixelify,Atkinson,sans-serif}
+footer{padding:0 0 2.5rem;color:var(--mute);font-size:.95rem}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:.4rem 1.6rem;flex-wrap:wrap;padding:.7rem 0}
+.mark{font:700 1.25rem/1 Pixelify,Atkinson,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:.2rem 1.3rem;flex-wrap:wrap}
+.bar nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent}
+.bar nav a:hover,.bar nav a:focus-visible{border-color:var(--sun)}
+section[id],h3[id]{scroll-margin-top:5rem}
+.block{padding:2.2rem 0 0}
+.block p{margin:.6rem 0 0;max-width:38rem}
+.plain{margin:.7rem 0 0;padding-left:1.2rem;max-width:38rem}
+.plain li{margin:.3rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+p code,li code{background:color-mix(in srgb,var(--ink) 10%,transparent);padding:.1em .35em;border-radius:.3rem}
+pre{margin:.7rem 0 0;padding:1rem 1.1rem;background:var(--cloud);border:2px solid var(--line);border-radius:.6rem;overflow-x:auto;font:400 .95rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+pre code{background:none;padding:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.2rem;border:2px solid transparent;border-radius:.75rem;color:#1A0E04;background:linear-gradient(90deg,var(--sun),#FF8A2A);font-weight:700;text-decoration:none}
+.btn:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.btn.big{padding:1rem 1.35rem;font-size:1.05rem}
+.download{display:flex;align-items:center;gap:.6rem 1.2rem;flex-wrap:wrap;margin-top:1rem}
+.meta{color:var(--mute);font-size:1rem}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.2rem;margin-top:1.2rem}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:.5rem}
+.gallery img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:.6rem;background:#090B12}
+.gallery figcaption{color:var(--mute);font-size:.95rem;line-height:1.4}
+.gallery figcaption b{display:block;color:var(--ink);font-weight:700}
+.links{list-style:none;margin:.8rem 0 0;padding:0;display:flex;gap:.6rem 1.4rem;flex-wrap:wrap}
+.links a{font-weight:700}
+.note{color:var(--mute);font-size:1rem;margin-top:.9rem}
+html{scroll-behavior:smooth}
+@media (max-width:44rem){.gallery{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none;transform:translateX(var(--x,8vw)) scale(var(--s))}.c2{--x:60vw}.c3{--x:35vw}.c4{--x:80vw}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="mark" href="/">The Sky Sanctum</a>
+<nav aria-label="Main">
+<a href="../#addons">Add-ons</a>
+<a href="#theme">NetStar Theme</a>
+<a href="#download">Download</a>
+<a href="#pictures">Pictures</a>
+<a href="/#projects">All projects</a>
+</nav>
+</div></div>
+<header class="sky" id="top">
+<svg class="cloud c1" style="top:14%;--s:1.5;--t:140s;--d:-30s" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M48 0h32v8h-32zM32 8h64v8h-64zM112 8h24v8h-24zM16 16h96v8h-96zM120 16h32v8h-32zM8 24h152v8h-152zM0 32h160v8h-160zM0 40h160v8h-160z"/></svg>
+<svg class="cloud c2" style="top:30%;--s:1;--t:110s;--d:-80s" width="96" height="32" viewBox="0 0 96 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M32 0h32v8h-32zM16 8h64v8h-64zM0 16h96v8h-96zM0 24h96v8h-96z"/></svg>
+<svg class="cloud c3" style="top:52%;--s:2.2;--t:180s;--d:-120s" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M48 0h32v8h-32zM32 8h64v8h-64zM112 8h24v8h-24zM16 16h96v8h-96zM120 16h32v8h-32zM8 24h152v8h-152zM0 32h160v8h-160zM0 40h160v8h-160z"/></svg>
+<svg class="cloud c4" style="top:8%;--s:1.2;--t:95s;--d:-10s" width="96" height="32" viewBox="0 0 96 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M32 0h32v8h-32zM16 8h64v8h-64zM0 16h96v8h-96zM0 24h96v8h-96z"/></svg>
+<div class="wrap">
+<h1>NetStar Theme</h1>
+<p>A Batocera 44 EmulationStation theme in the NetStar colours: a game wheel on a pixel gradient, a clean game list and themed menus.</p>
+</div>
+</header>
+<main><div class="wrap">
+<section id="theme" class="block">
+<h2>About NetStar Theme</h2>
+<p>NetStar Theme is a theme for Batocera 44 EmulationStation. It uses the NetStar colours from the <a href="https://theskysanctum.com/netstar-launcher/">NetStar Launcher</a> palette. The theme folder is <code>netstar</code>, and it changes three EmulationStation views:</p>
+<ul class="plain">
+<li><b>System view:</b> a horizontal game wheel in the centre of the screen, over a pixelated gradient, with a game count badge and a help bar. Each system has a pixel logo in the style of the SkyDisc logo: 261 logos, one for every Batocera 44 system plus SkyDisc.</li>
+<li><b>Basic view:</b> the game list for a platform, with its logo at the top, a dark rounded panel, a gold-to-pink selection bar and a folder path when you open a folder.</li>
+<li><b>Menu view:</b> the main menu, settings, game options, the quit menu, message boxes, the Quick System Select popup and text popups, all in the NetStar colours.</li>
+</ul>
+<p>Collections and platforms without a logo file show styled text instead. The fonts are Outfit and DM Sans, with their licence files included.</p>
+<h3>Requirements</h3>
+<p>Batocera 44. The theme is a folder of files for EmulationStation; it needs no other tools or packages.</p>
+<h3 id="download">Download and install</h3>
+<p>Download the ZIP file. It holds the <code>netstar</code> folder and a short <code>README.txt</code>. Unzip it and copy the folder to <code>/userdata/themes/</code> on Batocera. With the ZIP on Batocera:</p>
+<p class="download"><a class="btn big" href="netstar-theme.zip" download>Download NetStar Theme</a><span class="meta">ZIP · 463 KB · Batocera 44</span></p>
+<pre><code>unzip netstar-theme.zip -d /tmp/netstar
+cp -r /tmp/netstar/netstar /userdata/themes/netstar</code></pre>
+<p>Then open EmulationStation, go to <b>User Interface Settings → Theme Set</b>, select <b>NetStar</b> and restart EmulationStation if the list does not refresh.</p>
+<h3>Remove</h3>
+<p>Delete <code>/userdata/themes/netstar</code> and pick another theme in User Interface Settings → Theme Set.</p>
+</section>
+<section id="pictures" class="block">
+<h2>Pictures</h2>
+<p>Real screenshots from Batocera 44 EmulationStation at 1920x1080, with a test library of 14 systems and dummy ROM files.</p>
+<div class="gallery">
+<figure><img src="shots/system-view.png" width="1280" height="720" alt="Super Nintendo on the game wheel over a pixel gradient" loading="lazy"><figcaption><b>System view</b>The game wheel on the pixel gradient.</figcaption></figure>
+<figure><img src="shots/skydisc-wheel.png" width="1280" height="720" alt="SkyDisc logo on the game wheel between Dreamcast and PlayStation" loading="lazy"><figcaption><b>SkyDisc on the wheel</b>The SkyDisc platform logo between Dreamcast and PlayStation.</figcaption></figure>
+<figure><img src="shots/basic-view.png" width="1280" height="720" alt="PlayStation game list in the basic view with a folder row at the top" loading="lazy"><figcaption><b>Basic view</b>The PlayStation game list, with the RPG folder row.</figcaption></figure>
+<figure><img src="shots/quick-select.png" width="1280" height="720" alt="Quick System Select popup with a list of manufacturers" loading="lazy"><figcaption><b>Quick System Select</b>The GO TO MANUFACTURER list, opened on Back at the wheel.</figcaption></figure>
+<figure><img src="shots/main-menu.png" width="1280" height="720" alt="Main menu opened over the PC Engine CD wheel" loading="lazy"><figcaption><b>Main menu</b>The main menu opened over the wheel.</figcaption></figure>
+<figure><img src="shots/settings-menu.png" width="1280" height="720" alt="User Interface Settings with the NetStar theme selected" loading="lazy"><figcaption><b>User Interface Settings</b>Rows, switches and section labels, with NetStar as the theme set.</figcaption></figure>
+<figure><img src="shots/game-options.png" width="1280" height="720" alt="Game options drawer for Alundra over the PlayStation game list" loading="lazy"><figcaption><b>Game options</b>The game drawer for Alundra, with LAUNCH, DELETE GAME, SCRAPE and more.</figcaption></figure>
+<figure><img src="shots/message-box.png" width="1280" height="720" alt="Delete game message box with YES and NO buttons" loading="lazy"><figcaption><b>Message box</b>A YES/NO question over the game list; YES is focused in gold.</figcaption></figure>
+<figure><img src="shots/quick-search.png" width="1280" height="720" alt="Quick search on-screen keyboard with an empty cyan text field" loading="lazy"><figcaption><b>Quick search</b>The on-screen keyboard with its cyan text field.</figcaption></figure>
+<figure><img src="shots/metadata.png" width="1280" height="720" alt="Edit metadata dialog for Alundra" loading="lazy"><figcaption><b>Edit metadata</b>The metadata editor with its button row.</figcaption></figure>
+</div>
+<ul class="links">
+<li><a href="../">All Batocera Add-ons</a></li>
+<li><a href="netstar-theme.zip" download>Download netstar-theme.zip (463 KB)</a></li>
+</ul>
+<p class="note">Checked in Batocera 44 EmulationStation at 1920x1080. Not yet tested on a real Batocera device.</p>
+</section>
+</div></main>
+<footer><div class="wrap">The Sky Sanctum</div></footer>
+</body>
+</html>

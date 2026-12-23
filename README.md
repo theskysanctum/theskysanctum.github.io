@@ -1,6 +1,6 @@
 # The Sky Sanctum
 
-Home page for https://theskysanctum.com. The project list links to NetStar at `/netstar-launcher/`, which lists the NetStar apps and tools on one page. The old `/netstar-shell/` address redirects there. The project list also links to the Batocera Add-ons page at `/batocera/`, which lists Batocera add-ons (first entry: SkyDisc at `/batocera-skydisc/`).
+Home page for https://theskysanctum.com. The project list links to NetStar at `/netstar-launcher/`, which lists the NetStar apps and tools on one page. The old `/netstar-shell/` address redirects there. The project list also links to the Batocera Add-ons page at `/batocera/`, which lists Batocera add-ons: SkyDisc at `/batocera/skydisc/` and the NetStar theme at `/batocera/netstar-theme/` (with a theme ZIP to download at `/batocera/netstar-theme/netstar-theme.zip`).
 
 To add a project: turn on GitHub Pages for its repo with no custom domain, and it appears at `theskysanctum.com/<repo-name>`. Then add a card for it in `index.html`.
 

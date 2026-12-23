@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Batocera Add-ons | The Sky Sanctum</title>
-<meta name="description" content="Add-ons I made for Batocera: SkyDisc, a disc loader and builder with a one-line installer.">
+<meta name="description" content="Add-ons I made for Batocera: SkyDisc, a disc loader and builder with a one-line installer, and the NetStar theme for EmulationStation.">
 <link rel="canonical" href="https://theskysanctum.com/batocera/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,6 +42,17 @@ h3{margin:1.7rem 0 .2rem;font:700 1.2rem/1.3 Pixelify,Atkinson,sans-serif}
 @media (max-width:34rem){.row{grid-template-columns:3.5rem 1fr}.row em{grid-column:2}}
 .commands{padding:0 .6rem 1.4rem}
 .commands p{margin:.8rem 0 0;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.15rem;border:2px solid transparent;border-radius:.7rem;color:#1A0E04;background:linear-gradient(90deg,var(--sun),#FF8A2A);font-weight:700;text-decoration:none}
+.btn:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.commands p .meta{color:var(--mute);font-weight:400;font-size:.95rem}
+.commands p.hint{font-weight:400;max-width:38rem}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.1rem}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:.45rem}
+.gallery img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:.6rem;background:#090B12}
+.gallery figcaption{color:var(--mute);font-size:.95rem;line-height:1.4}
+.gallery figcaption b{display:block;color:var(--ink);font-weight:700}
+.commands p.more{font-weight:400;font-size:1rem}
+@media (max-width:34rem){.gallery{grid-template-columns:1fr}}
 footer{padding:0 0 2.5rem;color:var(--mute);font-size:.95rem}
 .bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:.4rem 1.6rem;flex-wrap:wrap;padding:.7rem 0}
@@ -66,6 +77,7 @@ html{scroll-behavior:smooth}
 <a href="#addons">Add-ons</a>
 <a href="skydisc/">SkyDisc</a>
 <a href="skydisc/#create">Make a disc</a>
+<a href="netstar-theme/">NetStar Theme</a>
 <a href="/#projects">All projects</a>
 </nav>
 </div></div>
@@ -90,6 +102,20 @@ html{scroll-behavior:smooth}
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh</code></pre>
 <p>Remove:</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh -s -- uninstall</code></pre>
+</div>
+</li>
+<li>
+<a class="row" href="netstar-theme/"><img src="../netstar-icon.svg" alt="" width="56" height="56"><div><b>NetStar Theme</b><span>A Batocera 44 EmulationStation theme in the NetStar colours: a game wheel on a pixel gradient, a clean game list, themed menus and 261 pixel platform logos.</span></div><em>Details</em></a>
+<div class="commands">
+<p><a class="btn" href="netstar-theme/netstar-theme.zip" download>Download NetStar Theme</a> <span class="meta">ZIP · 463 KB · Batocera 44</span></p>
+<p class="hint">Unzip the file and copy the <code>netstar</code> folder to <code>/userdata/themes/</code>. Then pick <b>NetStar</b> in User Interface Settings → Theme Set, or restart EmulationStation if it does not show up.</p>
+<div class="gallery">
+<figure><img src="netstar-theme/shots/system-view.png" width="1280" height="720" alt="Super Nintendo on the game wheel over a pixel gradient" loading="lazy"><figcaption><b>System view</b>The game wheel on the pixel gradient.</figcaption></figure>
+<figure><img src="netstar-theme/shots/basic-view.png" width="1280" height="720" alt="PlayStation game list in the basic view with a folder row at the top" loading="lazy"><figcaption><b>Basic view</b>The game list, with the RPG folder row.</figcaption></figure>
+<figure><img src="netstar-theme/shots/main-menu.png" width="1280" height="720" alt="Main menu opened over the PC Engine CD wheel" loading="lazy"><figcaption><b>Main menu</b>The main menu opened over the wheel.</figcaption></figure>
+<figure><img src="netstar-theme/shots/game-options.png" width="1280" height="720" alt="Game options drawer for Alundra over the PlayStation game list" loading="lazy"><figcaption><b>Game options</b>The game drawer for Alundra.</figcaption></figure>
+</div>
+<p class="more"><a href="netstar-theme/">Details and 10 pictures</a></p>
 </div>
 </li>
 </ul>
