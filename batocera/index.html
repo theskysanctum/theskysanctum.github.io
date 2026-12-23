@@ -47,7 +47,7 @@ footer{padding:0 0 2.5rem;color:var(--mute);font-size:.95rem}
 .bar nav{display:flex;gap:.2rem 1.3rem;flex-wrap:wrap}
 .bar nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent}
 .bar nav a:hover,.bar nav a:focus-visible{border-color:var(--sun)}
-section[id]{scroll-margin-top:5rem}
+section[id],h3[id]{scroll-margin-top:5rem}
 .block{padding:2.2rem 0 0}
 .block p{margin:.6rem 0 0;max-width:38rem}
 .plain{margin:.7rem 0 0;padding-left:1.2rem;max-width:38rem}
@@ -69,6 +69,7 @@ html{scroll-behavior:smooth}
 <nav aria-label="Main">
 <a href="#addons">Add-ons</a>
 <a href="#skydisc">SkyDisc</a>
+<a href="#create">Make a disc</a>
 <a href="/#projects">All projects</a>
 </nav>
 </div></div>
@@ -86,7 +87,7 @@ html{scroll-behavior:smooth}
 <section id="addons">
 <h2>Add-ons</h2>
 <ul class="list">
-<li><a class="row" href="#skydisc"><img src="skydisc-icon.svg" alt="" width="56" height="56"><div><b>SkyDisc</b><span>Play burned CD/DVD discs and disc folders from a drive or USB stick in EmulationStation. One installer adds a drive scanner, a SkyDisc system and a disc builder for ISOs and CHD files.</span></div><em>Details</em></a></li>
+<li><a class="row" href="#skydisc"><img src="skydisc-icon.svg" alt="" width="56" height="56"><div><b>SkyDisc</b><span>Play burned CD/DVD discs and disc folders from a drive or USB stick in EmulationStation. One installer adds a drive scanner, a SkyDisc system and a disc builder for ISOs, CHD files and Xbox XISO images.</span></div><em>Details</em></a></li>
 </ul>
 <p class="note">More add-ons will show up here as I make them.</p>
 </section>
@@ -96,11 +97,37 @@ html{scroll-behavior:smooth}
 <ul class="plain">
 <li>a drive scanner service that mounts burned CD/DVD discs by itself, and a <b>SkyDisc</b> system in EmulationStation;</li>
 <li>a launch wrapper that starts a game from its disc folder with <code>batocera-launch</code>;</li>
-<li><code>skydisc-builder</code>, a command-line tool that makes loader discs, ISOs and CHD files.</li>
+<li><code>skydisc-builder</code>, a command-line tool that makes loader discs, ISOs, CHD files and Xbox XISO images. It includes a static <code>xorriso</code> burner.</li>
 </ul>
 <h3>Install</h3>
 <p>Run this on Batocera (SSH, or F1 → Applications → xterm):</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh</code></pre>
+<h3 id="create">Make a disc</h3>
+<p>Put the games for a loader disc in one folder per platform key. A key is the Batocera system name, such as <code>psx</code>, <code>megadrive</code> or <code>snes</code>. The full list is in <a href="https://github.com/theskysanctum/batocera-skydisc/blob/main/overlay/system/skydisc/platforms.json">platforms.json</a>.</p>
+<pre><code>/userdata/skydisc-src/
+  psx/Crash Bandicoot (USA).chd
+  megadrive/Sonic The Hedgehog (USA, Europe).md</code></pre>
+<p>Use one ROM per game. Game names and file names can be at most 64 characters. Then run <code>skydisc-builder</code> on Batocera:</p>
+<pre><code>B=/userdata/system/skydisc/bin/skydisc-builder
+
+# Loader disc as a folder (copy it to a USB stick)
+$B loader-folder /userdata/skydisc-src
+
+# Loader disc as an ISO (burn it, or keep the file)
+$B loader-iso /userdata/skydisc-src
+
+# Burn an ISO to the drive in /dev/sr0 (erases the disc, so add --yes)
+$B burn /userdata/skydisc-src.iso --device /dev/sr0 --yes</code></pre>
+<p>Loader jobs write <code>&lt;source folder name&gt;-disc/</code> or <code>&lt;source folder name&gt;.iso</code> next to the source folder. Add <code>-o DIR</code> to pick another output folder, <code>--force</code> to replace an old result, and <code>--label NAME</code> to set the ISO label. The static <code>xorriso</code> burner is included, so <code>burn</code> needs no other tool.</p>
+<p>A burned loader disc works like a USB stick: insert it and the scanner mounts it and lists its games under <b>SkyDisc</b>.</p>
+<p>Other jobs of the same tool:</p>
+<ul class="plain">
+<li><code>$B iso FOLDER</code>: any folder to an ISO.</li>
+<li><code>$B chd game.cue</code> or <code>$B chd game.iso</code>: a disc image to CHD with Batocera's <code>chdman</code>. <code>$B chd-to-iso</code> and <code>$B chd-to-cue</code> go back.</li>
+<li><code>$B xiso FOLDER</code>: an Xbox folder to <code>FOLDER.iso</code> (XISO) for xemu.</li>
+<li><code>$B xiso game-redump.iso</code>: rewrite a full Xbox disc image to XISO in place. The old image stays as <code>game-redump.iso.old</code>.</li>
+<li><code>$B xiso-extract game.iso</code>: an Xbox ISO back to a folder.</li>
+</ul>
 <h3>Remove</h3>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh -s -- uninstall</code></pre>
 <p>No image rebuild is needed, and nothing outside <code>/userdata</code> changes.</p>
