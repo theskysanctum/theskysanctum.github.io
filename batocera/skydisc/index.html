@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyDisc | Batocera Add-ons | The Sky Sanctum</title>
+<meta name="description" content="SkyDisc for Batocera: play burned CD/DVD discs and disc folders in EmulationStation, and build loader discs, ISOs, CHD files and Xbox XISO images.">
+<link rel="canonical" href="https://theskysanctum.com/batocera/skydisc/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Pixelify;font-weight:700;font-display:swap;src:url(/fonts/pixelify-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+:root{--sky:#7CC6EE;--bg:#F3F9FC;--ink:#0E2236;--mute:#44596C;--cloud:#fff;--line:rgba(14,34,54,.22);--link:#0A5CA8;--sun:#FFC53D;--star:transparent}
+@media (prefers-color-scheme:dark){:root{--sky:#101C3A;--bg:#0A1226;--ink:#E7F1FB;--mute:#9FB3C8;--cloud:#2B3C66;--line:rgba(231,241,251,.22);--link:#8CC8FF;--star:#E7F1FB}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.6 Atkinson,system-ui,sans-serif;background:var(--bg)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(100% - 2.5rem,58rem);margin-inline:auto}
+.sky{position:relative;overflow:hidden;min-height:min(46vh,23rem);display:flex;align-items:flex-end;background:linear-gradient(var(--sky),var(--bg) 96%)}
+.sky::before{content:"";position:absolute;left:0;top:0;width:4px;height:4px;box-shadow:6vw 5vh var(--star),22vw 12vh var(--star),38vw 4vh var(--star),55vw 9vh var(--star),71vw 3vh var(--star),88vw 11vh var(--star),14vw 24vh var(--star),47vw 21vh var(--star),79vw 26vh var(--star),94vw 19vh var(--star),30vw 33vh var(--star),63vw 31vh var(--star)}
+.cloud{position:absolute;left:0;fill:var(--cloud);opacity:.95;transform:translateX(-30vw) scale(var(--s));transform-origin:left top;animation:drift var(--t) linear var(--d) infinite}
+@keyframes drift{to{transform:translateX(130vw) scale(var(--s))}}
+.sky .wrap{position:relative;padding:0 0 2.6rem}
+h1{margin:0;font:700 clamp(2.8rem,9vw,6rem)/.95 Pixelify,Atkinson,sans-serif;letter-spacing:0;text-wrap:balance;max-width:12ch}
+.sky p{margin:1.2rem 0 0;font-size:1.25rem;color:var(--ink);max-width:30rem}
+main{padding:2.5rem 0 4rem}
+h2{margin:0 0 .4rem;font:700 1.5rem/1.2 Pixelify,Atkinson,sans-serif}
+h3{margin:1.7rem 0 .2rem;font:700 1.2rem/1.3 Pixelify,Atkinson,sans-serif}
+footer{padding:0 0 2.5rem;color:var(--mute);font-size:.95rem}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:.4rem 1.6rem;flex-wrap:wrap;padding:.7rem 0}
+.mark{font:700 1.25rem/1 Pixelify,Atkinson,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:.2rem 1.3rem;flex-wrap:wrap}
+.bar nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent}
+.bar nav a:hover,.bar nav a:focus-visible{border-color:var(--sun)}
+section[id],h3[id]{scroll-margin-top:5rem}
+.block{padding:2.2rem 0 0}
+.block p{margin:.6rem 0 0;max-width:38rem}
+.plain{margin:.7rem 0 0;padding-left:1.2rem;max-width:38rem}
+.plain li{margin:.3rem 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+p code,li code{background:color-mix(in srgb,var(--ink) 10%,transparent);padding:.1em .35em;border-radius:.3rem}
+pre{margin:.7rem 0 0;padding:1rem 1.1rem;background:var(--cloud);border:2px solid var(--line);border-radius:.6rem;overflow-x:auto;font:400 .95rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+pre code{background:none;padding:0}
+.links{list-style:none;margin:.8rem 0 0;padding:0;display:flex;gap:.6rem 1.4rem;flex-wrap:wrap}
+.links a{font-weight:700}
+.note{color:var(--mute);font-size:1rem;margin-top:.9rem}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cloud{animation:none;transform:translateX(var(--x,8vw)) scale(var(--s))}.c2{--x:60vw}.c3{--x:35vw}.c4{--x:80vw}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<a class="mark" href="/">The Sky Sanctum</a>
+<nav aria-label="Main">
+<a href="../#addons">Add-ons</a>
+<a href="#skydisc">SkyDisc</a>
+<a href="#create">Make a disc</a>
+<a href="/#projects">All projects</a>
+</nav>
+</div></div>
+<header class="sky" id="top">
+<svg class="cloud c1" style="top:14%;--s:1.5;--t:140s;--d:-30s" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M48 0h32v8h-32zM32 8h64v8h-64zM112 8h24v8h-24zM16 16h96v8h-96zM120 16h32v8h-32zM8 24h152v8h-152zM0 32h160v8h-160zM0 40h160v8h-160z"/></svg>
+<svg class="cloud c2" style="top:30%;--s:1;--t:110s;--d:-80s" width="96" height="32" viewBox="0 0 96 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M32 0h32v8h-32zM16 8h64v8h-64zM0 16h96v8h-96zM0 24h96v8h-96z"/></svg>
+<svg class="cloud c3" style="top:52%;--s:2.2;--t:180s;--d:-120s" width="160" height="48" viewBox="0 0 160 48" aria-hidden="true" shape-rendering="crispEdges"><path d="M48 0h32v8h-32zM32 8h64v8h-64zM112 8h24v8h-24zM16 16h96v8h-96zM120 16h32v8h-32zM8 24h152v8h-152zM0 32h160v8h-160zM0 40h160v8h-160z"/></svg>
+<svg class="cloud c4" style="top:8%;--s:1.2;--t:95s;--d:-10s" width="96" height="32" viewBox="0 0 96 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M32 0h32v8h-32zM16 8h64v8h-64zM0 16h96v8h-96zM0 24h96v8h-96z"/></svg>
+<div class="wrap">
+<h1>SkyDisc</h1>
+<p>Play burned CD/DVD discs and disc folders from a drive or USB stick in EmulationStation.</p>
+</div>
+</header>
+<main><div class="wrap">
+<section id="skydisc" class="block">
+<h2>About SkyDisc</h2>
+<p>SkyDisc is a <code>/userdata</code> overlay for Batocera on x86_64 PC. One installer adds three things:</p>
+<ul class="plain">
+<li>a drive scanner service that mounts burned CD/DVD discs by itself, and a <b>SkyDisc</b> system in EmulationStation;</li>
+<li>a launch wrapper that starts a game from its disc folder or SkySet folder with <code>batocera-launch</code>;</li>
+<li><code>skydisc-builder</code>, a command-line tool that makes loader discs, ISOs, CHD files and Xbox XISO images. It includes a static <code>xorriso</code> burner.</li>
+</ul>
+<h3>Install</h3>
+<p>Run this on Batocera (SSH, or F1 → Applications → xterm):</p>
+<pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh</code></pre>
+<h3 id="create">Make a disc</h3>
+<p>Put the games for a disc in one folder per platform key. A key is the Batocera system name, such as <code>psx</code>, <code>megadrive</code> or <code>snes</code>. The full list is in <a href="https://github.com/theskysanctum/batocera-skydisc/blob/main/overlay/system/skydisc/platforms.json">platforms.json</a>.</p>
+<pre><code>/userdata/skydisc-src/
+  psx/Crash Bandicoot (USA).chd
+  megadrive/Sonic The Hedgehog (USA, Europe).md</code></pre>
+<p>Use one ROM per game. Game names and file names can be at most 64 characters. Then run <code>skydisc-builder</code> on Batocera:</p>
+<pre><code>B=/userdata/system/skydisc/bin/skydisc-builder
+
+# Loader disc as a folder (copy it to a USB stick)
+$B loader-folder /userdata/skydisc-src
+
+# Loader disc as an ISO (burn it, or keep the file)
+$B loader-iso /userdata/skydisc-src
+
+# Burn an ISO to the drive in /dev/sr0 (erases the disc, so add --yes)
+$B burn /userdata/skydisc-src.iso --device /dev/sr0 --yes</code></pre>
+<p>Loader jobs write <code>&lt;source folder name&gt;-disc/</code> or <code>&lt;source folder name&gt;.iso</code> next to the source folder. Add <code>-o DIR</code> to pick another output folder, <code>--force</code> to replace an old result, and <code>--label NAME</code> to set the ISO label. The static <code>xorriso</code> burner is included, so <code>burn</code> needs no other tool.</p>
+<p>A folder with <code>root</code> and <code>emu</code> but no <code>rom</code> file is a <b>SkySet</b>: a set of games for one platform that EmulationStation shows as a folder. Put the ROM files directly in that folder:</p>
+<pre><code>psx-favourites/
+  root
+  emu         (one line: psx)
+  Crash Bandicoot (USA).chd
+  Spyro the Dragon (USA).chd</code></pre>
+<p>Open the SkySet folder in EmulationStation and pick a game. Each ROM file is one game. Two files with the same name count as one (a <code>.cue</code> beats its <code>.bin</code> tracks). A SkySet with no ROM files is skipped and logged. For ImgBurn, build one of these folders as a data disc with ISO 9660 + Joliet.</p>
+<p>A burned loader disc works like a USB stick: insert it and the scanner mounts it and lists its games under <b>SkyDisc</b>.</p>
+<p>Other jobs of the same tool:</p>
+<ul class="plain">
+<li><code>$B iso FOLDER</code>: any folder to an ISO.</li>
+<li><code>$B chd game.cue</code> or <code>$B chd game.iso</code>: a disc image to CHD with Batocera's <code>chdman</code>. <code>$B chd-to-iso</code> and <code>$B chd-to-cue</code> go back.</li>
+<li><code>$B xiso FOLDER</code>: an Xbox folder to <code>FOLDER.iso</code> (XISO) for xemu.</li>
+<li><code>$B xiso game-redump.iso</code>: rewrite a full Xbox disc image to XISO in place. The old image stays as <code>game-redump.iso.old</code>.</li>
+<li><code>$B xiso-extract game.iso</code>: an Xbox ISO back to a folder.</li>
+</ul>
+<h3>Remove</h3>
+<pre><code>curl -fsSL https://theskysanctum.com/batocera-skydisc/install.sh | sh -s -- uninstall</code></pre>
+<p>No image rebuild is needed, and nothing outside <code>/userdata</code> changes.</p>
+<ul class="links">
+<li><a href="https://github.com/theskysanctum/batocera-skydisc">GitHub repository</a></li>
+<li><a href="https://github.com/theskysanctum/batocera-skydisc#readme">README and commands</a></li>
+</ul>
+<p class="note">Checked on a Linux PC with a test folder. Not yet run on a real Batocera device.</p>
+</section>
+</div></main>
+<footer><div class="wrap">The Sky Sanctum</div></footer>
+</body>
+</html>
