@@ -99,13 +99,13 @@ html{scroll-behavior:smooth}
 <h2>Add-ons</h2>
 <ul class="list">
 <li>
-<div class="row"><img src="sunset-icon.svg" alt="" width="56" height="56"><div><b>Sunset</b><span>Add-ons app for Batocera. Sunset installs and removes SkyDisc, installs Night Sky and can add GitHub repositories as extra add-ons.</span></div></div>
+<div class="row"><img src="sunset-icon.svg" alt="" width="56" height="56"><div><b>Sunset</b><span>Add-ons app for Batocera. Sunset installs and removes SkyDisc, installs Night Sky and GDL, and can add GitHub repositories as extra add-ons.</span></div></div>
 <div class="commands">
 <p>Install Sunset on Batocera (SSH, or F1 → Applications → xterm):</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-sunset/install.sh | sh</code></pre>
 <p>Remove Sunset:</p>
 <pre><code>curl -fsSL https://theskysanctum.com/batocera-sunset/install.sh | sh -s -- uninstall</code></pre>
-<p class="hint">Start <b>Sunset</b> from Ports. Use it to install or update SkyDisc, Night Sky and GitHub repo add-ons, and to remove SkyDisc. Removing Sunset also removes its add-ons: SkyDisc, Night Sky, RGSX and GDL. GitHub repo add-ons run their optional uninstall.sh; files stay if a repo has no script.</p>
+<p class="hint">Start <b>Sunset</b> from Ports. Use it to install or update SkyDisc, Night Sky, GDL and GitHub repo add-ons, and to remove SkyDisc. Removing Sunset also removes its add-ons: SkyDisc, Night Sky and GDL. GitHub repo add-ons run their optional uninstall.sh; files stay if a repo has no script.</p>
 </div>
 <div class="under">
 <a class="row" href="skydisc/"><img src="skydisc-icon.svg" alt="" width="56" height="56"><div><b>SkyDisc</b><span>Play burned CD/DVD discs and disc folders from a drive or USB stick in EmulationStation. Sunset adds a drive scanner, a SkyDisc system and a disc builder for loader discs, ISOs, CHD files and Xbox XISO images.</span></div><em>Details</em></a>
@@ -129,10 +129,10 @@ html{scroll-behavior:smooth}
 </div>
 </li>
 <li>
-<div class="row"><img src="gdl-icon.svg" alt="" width="56" height="56"><div><b>GDL</b><span>Games downloader for Batocera with a Night Sky interface. A fork of RGSX with a new UI: browse platforms, search games, download to the right ROM folder, and manage progress and history.</span></div></div>
+<div class="row"><img src="gdl-icon.svg" alt="" width="56" height="56"><div><b>GDL</b><span>Games downloader for Batocera with a Night Sky interface. Browse platforms, search games, download to the right ROM folder, and manage progress and history.</span></div></div>
 <div class="commands">
 <p><a class="btn" href="https://github.com/theskysanctum/GDL">View GDL on GitHub</a> <span class="meta">Batocera x86_64</span></p>
-<p class="hint">Copy <code>ports/GDL</code> to <code>/userdata/roms/ports/GDL</code>, copy <code>ports/images/GDL.png</code> to <code>/userdata/roms/ports/images/</code>, and add the GDL entry from <code>ports/gamelist.xml</code>. Then refresh the Ports list. See the GitHub README for details.</p>
+<p class="hint">Open <b>Ports</b> → <b>Sunset</b>, pick <b>GDL</b> and choose <b>Install</b> or <b>Update</b>. Sunset installs GDL from its GitHub archive. To install by hand, copy <code>ports/GDL</code> to <code>/userdata/roms/ports/GDL</code>, copy <code>ports/images/GDL.png</code> to <code>/userdata/roms/ports/images/</code>, and add the GDL entry from <code>ports/gamelist.xml</code>. Then refresh the Ports list. See the GitHub README for details.</p>
 </div>
 </li>
 </ul>
